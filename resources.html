@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Resources &amp; Reviews - AIWebDeveloper</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        background: "#0a0a0f",
+                        surface: "#111118",
+                        primary: "#4285f4",
+                        "text-muted": "rgba(232,232,240,0.5)",
+                        "border-subtle": "rgba(255,255,255,0.08)"
+                    },
+                    fontFamily: {
+                        headline: ['"Google Sans"', '"DM Sans"', "Inter", "sans-serif"],
+                        body: ['"Google Sans"', '"DM Sans"', "Inter", "sans-serif"],
+                        label: ['"Google Sans"', '"DM Sans"', "Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            cursor: auto;
+        }
+
+        body {
+            background-color: #0a0a0f;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        @keyframes smoothFade {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            animation: smoothFade 0.8s cubic-bezier(0.5, 0, 0, 1) forwards;
+        }
+
+        .glass-nav {
+            background: rgba(10, 10, 15, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glow-card {
+            background: #111118;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glow-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #4285f4, transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .glow-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .glow-card:hover::before {
+            opacity: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #4285f4 0%, #2b65d9 100%);
+            color: white;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            cursor: none !important;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.95);
+        }
+
+        #loader {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: #0a0a0f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease-out;
+            pointer-events: none;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #111118;
+            border-top-color: #4285f4;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        #mobile-menu {
+            transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #mobile-menu.open {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        nav a::after {
+            transition: all 0.3s ease;
+        }
+
+        .review-card {
+            background: #111118;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .review-card:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+
+<body class="bg-background font-body text-text-muted antialiased flex flex-col min-h-screen relative">
+    <canvas id="particleCanvas"></canvas>
+    <div id="cursor" class="cursor"></div>
+    <div id="cursorRing" class="cursor-ring"></div>
+    <div id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <nav class="fixed top-0 w-full z-50 glass-nav">
+        <div class="flex justify-between items-center max-w-7xl mx-auto px-6 h-16">
+            <div class="flex items-center gap-8">
+                <span class="text-2xl font-bold tracking-tighter text-white font-headline">AIWebDeveloper</span>
+                <div class="hidden md:flex items-center gap-6">
+                    <a class="font-headline font-semibold tracking-tight text-text-muted hover:text-white transition-colors duration-200"
+                        href="index.html">Home</a>
+                    <a class="font-headline font-semibold tracking-tight text-text-muted hover:text-white transition-colors duration-200"
+                        href="blog.html">Blog</a>
+                    <a class="font-headline font-semibold tracking-tight text-white relative after:content-[''] after:absolute after:-bottom-1 after:left-1/2 after:-translate-x-1/2 after:w-1 after:h-1 after:bg-[#4285f4] after:rounded-full"
+                        href="resources.html">Resources</a>
+                    <a class="font-headline font-semibold tracking-tight text-text-muted hover:text-white transition-colors duration-200"
+                        href="about.html">About</a>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <button id="mobile-menu-btn"
+                    class="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-surface hover:bg-border-subtle transition-colors text-white">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu"
+            class="md:hidden fixed inset-x-0 top-16 bg-[#0a0a0f]/95 backdrop-blur-xl border-b border-border-subtle shadow-xl p-6 flex flex-col gap-4 z-40">
+            <a class="font-headline font-semibold tracking-tight text-text-muted hover:text-white transition-colors duration-200"
+                href="index.html">Home</a>
+            <a class="font-headline font-semibold tracking-tight text-text-muted hover:text-white transition-colors duration-200"
+                href="blog.html">Blog</a>
+            <a class="font-headline font-semibold tracking-tight text-white" href="resources.html">Resources</a>
+            <a class="font-headline font-semibold tracking-tight text-text-muted hover:text-white transition-colors duration-200"
+                href="about.html">About</a>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-24 flex-grow relative z-10 w-full overflow-hidden">
+        <section class="max-w-4xl mx-auto px-6">
+            <div class="mb-16 text-center reveal">
+                <span class="text-primary font-bold tracking-widest text-xs uppercase">Tools of the Trade</span>
+                <h1 class="mt-2 font-headline text-4xl md:text-5xl font-semibold tracking-tight text-white">Honest
+                    Reviews</h1>
+                <p class="mt-4 text-text-muted text-lg">My personal experiences with platforms, courses, and hosting. I
+                    only recommend what I actually use.</p>
+            </div>
+
+            <div class="flex flex-col gap-12">
+                <!-- Coursera -->
+                <div class="review-card p-8 md:p-10 reveal">
+                    <div class="flex flex-col md:flex-row gap-8 items-start">
+                        <div class="w-full md:w-1/3 flex flex-col gap-4">
+                            <div class="aspect-video bg-[#0056D2] rounded-xl flex items-center justify-center p-4">
+                                <span
+                                    class="text-white font-headline font-bold text-2xl tracking-tighter">coursera</span>
+                            </div>
+                            <a class="btn-primary w-full py-3 text-center text-sm block" href="YOUR_AFFILIATE_LINK"
+                                target="_blank" rel="noopener noreferrer">Try Coursera</a>
+                        </div>
+                        <div class="w-full md:w-2/3">
+                            <div class="flex items-center gap-1 mb-3">
+                                <span class="text-orange-400 text-xl">★★★★</span><span
+                                    class="text-orange-400/50 text-xl">★</span>
+                                <span class="text-sm font-bold ml-2 text-white">4.5/5</span>
+                            </div>
+                            <h3 class="font-headline text-2xl font-bold text-white mb-4">Coursera for Structured
+                                Learning</h3>
+                            <p class="text-text-muted leading-relaxed mb-4">When I was just starting, the structure of
+                                university-backed courses on Coursera kept me grounded. Programs like the Meta Front-End
+                                Developer Professional Certificate offer incredible depth that you rarely find in free
+                                YouTube tutorials.</p>
+                            <div class="grid grid-cols-2 gap-4 text-sm mt-6 border-t border-border-subtle pt-6">
+                                <div>
+                                    <span class="block font-bold text-green-400 mb-2">Pros</span>
+                                    <ul class="text-text-muted space-y-1">
+                                        <li>• High-quality instructors</li>
+                                        <li>• Professional certificates</li>
+                                        <li>• Structured syllabus</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <span class="block font-bold text-red-400 mb-2">Cons</span>
+                                    <ul class="text-text-muted space-y-1">
+                                        <li>• Can be expensive</li>
+                                        <li>• Heavy academic reading</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Udemy -->
+                <div class="review-card p-8 md:p-10 reveal">
+                    <div class="flex flex-col md:flex-row gap-8 items-start">
+                        <div class="w-full md:w-1/3 flex flex-col gap-4">
+                            <div class="aspect-video bg-[#A435F0] rounded-xl flex items-center justify-center p-4">
+                                <span class="text-white font-headline font-bold text-2xl tracking-tighter">Udemy</span>
+                            </div>
+                            <a class="btn-primary w-full py-3 text-center text-sm block" href="YOUR_AFFILIATE_LINK"
+                                target="_blank" rel="noopener noreferrer">Shop Udemy Courses</a>
+                        </div>
+                        <div class="w-full md:w-2/3">
+                            <div class="flex items-center gap-1 mb-3">
+                                <span class="text-orange-400 text-xl">★★★★</span><span
+                                    class="text-orange-400/30 text-xl">★</span>
+                                <span class="text-sm font-bold ml-2 text-white">4.0/5</span>
+                            </div>
+                            <h3 class="font-headline text-2xl font-bold text-white mb-4">Udemy for Project-Based Skills
+                            </h3>
+                            <p class="text-text-muted leading-relaxed mb-4">Udemy is perfect for highly specific,
+                                project-based learning. Need to learn React with Tailwind in a weekend? There's a $15
+                                course for that. Just be careful to read reviews and check the "last updated" date, as
+                                web dev trails change fast!</p>
+                            <div class="grid grid-cols-2 gap-4 text-sm mt-6 border-t border-border-subtle pt-6">
+                                <div>
+                                    <span class="block font-bold text-green-400 mb-2">Pros</span>
+                                    <ul class="text-text-muted space-y-1">
+                                        <li>• Extremely affordable on sale</li>
+                                        <li>• Practical, hands-on projects</li>
+                                        <li>• Lifetime access</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <span class="block font-bold text-red-400 mb-2">Cons</span>
+                                    <ul class="text-text-muted space-y-1">
+                                        <li>• Quality varies wildly</li>
+                                        <li>• Outdated courses linger</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hostinger -->
+                <div class="review-card p-8 md:p-10 reveal">
+                    <div class="flex flex-col md:flex-row gap-8 items-start">
+                        <div class="w-full md:w-1/3 flex flex-col gap-4">
+                            <div class="aspect-video bg-[#673DE6] rounded-xl flex items-center justify-center p-4">
+                                <span
+                                    class="text-white font-headline font-bold text-2xl tracking-tighter">Hostinger</span>
+                            </div>
+                            <a class="btn-primary w-full py-3 text-center text-sm block" href="YOUR_AFFILIATE_LINK"
+                                target="_blank" rel="noopener noreferrer">Get Hostinger</a>
+                        </div>
+                        <div class="w-full md:w-2/3">
+                            <div class="flex items-center gap-1 mb-3">
+                                <span class="text-orange-400 text-xl">★★★★★</span>
+                                <span class="text-sm font-bold ml-2 text-white">5.0/5</span>
+                            </div>
+                            <h3 class="font-headline text-2xl font-bold text-white mb-4">Hostinger for Affordable Shared
+                                Hosting</h3>
+                            <p class="text-text-muted leading-relaxed mb-4">When I needed to host PHP/MySQL projects or
+                                client WordPress sites, Hostinger was my go-to. Their hPanel is way easier to use than
+                                traditional cPanel, and it's incredibly budget-friendly for beginners.</p>
+                            <div class="grid grid-cols-2 gap-4 text-sm mt-6 border-t border-border-subtle pt-6">
+                                <div>
+                                    <span class="block font-bold text-green-400 mb-2">Pros</span>
+                                    <ul class="text-text-muted space-y-1">
+                                        <li>• Incredibly cheap entry price</li>
+                                        <li>• Modern custom control panel</li>
+                                        <li>• Great 24/7 support</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <span class="block font-bold text-red-400 mb-2">Cons</span>
+                                    <ul class="text-text-muted space-y-1">
+                                        <li>• Renewal prices are standard</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vercel -->
+                <div class="review-card p-8 md:p-10 reveal">
+                    <div class="flex flex-col md:flex-row gap-8 items-start">
+                        <div class="w-full md:w-1/3 flex flex-col gap-4">
+                            <div
+                                class="aspect-video bg-black rounded-xl flex items-center justify-center p-4 border border-border-subtle">
+                                <span
+                                    class="text-white font-headline font-bold text-2xl tracking-tighter flex items-center gap-2">
+                                    <svg viewBox="0 0 76 65" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                        class="w-6 h-6">
+                                        <path d="M37.5274 0L75.0548 65H0L37.5274 0Z" fill="white" />
+                                    </svg>
+                                    Vercel
+                                </span>
+                            </div>
+                            <a class="bg-white text-black w-full py-3 text-center rounded-full font-semibold text-sm block hover:bg-gray-100 transition-colors"
+                                href="YOUR_AFFILIATE_LINK" target="_blank" rel="noopener noreferrer">Deploy on
+                                Vercel</a>
+                        </div>
+                        <div class="w-full md:w-2/3">
+                            <div class="flex items-center gap-1 mb-3">
+                                <span class="text-orange-400 text-xl">★★★★★</span>
+                                <span class="text-sm font-bold ml-2 text-white">5.0/5</span>
+                            </div>
+                            <h3 class="font-headline text-2xl font-bold text-white mb-4">Vercel for Frontend Devs</h3>
+                            <p class="text-text-muted leading-relaxed mb-4">Vercel completely changed how I deploy web
+                                applications. The moment I push to GitHub, my site is live in literally seconds. The
+                                generous free tier is an absolute game-changer for portfolios and passion projects. Zero
+                                configuration required.</p>
+                            <div class="grid grid-cols-2 gap-4 text-sm mt-6 border-t border-border-subtle pt-6">
+                                <div>
+                                    <span class="block font-bold text-green-400 mb-2">Pros</span>
+                                    <ul class="text-text-muted space-y-1">
+                                        <li>• Zero-config deployments</li>
+                                        <li>• Generous free tier</li>
+                                        <li>• Built-in CI/CD via GitHub</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <span class="block font-bold text-red-400 mb-2">Cons</span>
+                                    <ul class="text-text-muted space-y-1">
+                                        <li>• Usage limits scale quickly</li>
+                                        <li>• Vendor lock-in for backend</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="w-full relative z-10 py-12 border-t border-border-subtle bg-[#050508] mt-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-7xl mx-auto px-6">
+            <div class="flex flex-col gap-4">
+                <span class="text-lg font-bold text-white font-headline">AIWebDeveloper</span>
+                <p class="text-text-muted font-body text-sm antialiased max-w-sm">Empowering the next generation of web
+                    architects through editorial precision and expert-led education.</p>
+                <span class="text-text-muted/60 font-body text-xs antialiased mt-4">© 2024 AIWebDeveloper. Editorial
+                    Precision for Developers.</span>
+            </div>
+            <div class="flex flex-col md:items-end gap-6">
+                <div class="flex flex-wrap gap-6 md:justify-end">
+                    <a class="text-text-muted font-body text-sm antialiased hover:text-white transition-colors"
+                        href="#">Privacy Policy</a>
+                    <a class="text-text-muted font-body text-sm antialiased hover:text-white transition-colors"
+                        href="#">Terms of Service</a>
+                    <a class="text-text-muted font-body text-sm antialiased hover:text-white transition-colors"
+                        href="#">Contact</a>
+                    <a class="text-text-muted font-body text-sm antialiased hover:text-white transition-colors"
+                        href="#">RSS Feed</a>
+                </div>
+                <div class="flex gap-4">
+                    <a class="w-10 h-10 rounded-full bg-surface border border-border-subtle flex items-center justify-center text-text-muted hover:text-primary transition-colors"
+                        href="#">
+                        <span class="material-symbols-outlined text-xl">share</span>
+                    </a>
+                    <a class="w-10 h-10 rounded-full bg-surface border border-border-subtle flex items-center justify-center text-text-muted hover:text-primary transition-colors"
+                        href="#">
+                        <span class="material-symbols-outlined text-xl">terminal</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== LOADER =====
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            if (loader) { loader.style.opacity = '0'; setTimeout(() => loader.remove(), 500); }
+        });
+
+        // ===== MOBILE MENU =====
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        if (btn && menu) {
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('open');
+                const icon = btn.querySelector('span');
+                if (icon) icon.textContent = menu.classList.contains('open') ? 'close' : 'menu';
+            });
+        }
+
+        // ===== CURSOR =====
+        const cursorDot = document.getElementById('cursor');
+        const cursorRing = document.getElementById('cursorRing');
+        window.addEventListener('mousemove', (e) => {
+            cursorDot.style.left = e.clientX + 'px';
+            cursorDot.style.top = e.clientY + 'px';
+            cursorRing.style.left = e.clientX + 'px';
+            cursorRing.style.top = e.clientY + 'px';
+        });
+
+        // ===== PARTICLES =====
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let W = canvas.width = window.innerWidth;
+        let H = canvas.height = window.innerHeight;
+        let mouseX = W / 2;
+        let mouseY = H / 2;
+        let isMouseOver = false;
+
+        window.addEventListener('resize', () => {
+            W = canvas.width = window.innerWidth;
+            H = canvas.height = window.innerHeight;
+        });
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            isMouseOver = true;
+        });
+        window.addEventListener('mouseleave', () => { isMouseOver = false; });
+
+        const particles = Array.from({ length: 800 }, () => {
+            const x = Math.random() * W;
+            const y = Math.random() * H;
+            return {
+                x, y,
+                originX: x, originY: y,
+                vx: 0, vy: 0,
+                size: Math.random() * 0.8 + 0.2,
+                opacity: Math.random() * 0.35 + 0.1,
+                baseOpacity: Math.random() * 0.35 + 0.1,
+                color: ['#4285f4', '#8ab4f8', '#6ba3f5', '#3a7bd5'][Math.floor(Math.random() * 4)]
+            };
+        });
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, W, H);
+            particles.forEach(p => {
+                const dx = mouseX - p.x;
+                const dy = mouseY - p.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (isMouseOver && dist < 200) {
+                    const force = (200 - dist) / 200;
+                    if (dist < 70) {
+                        p.vx -= (dx / dist) * 1.5 * force;
+                        p.vy -= (dy / dist) * 1.5 * force;
+                    } else {
+                        p.vx += (dx / dist) * 0.8 * force;
+                        p.vy += (dy / dist) * 0.8 * force;
+                    }
+                    p.opacity = Math.min(p.baseOpacity + force * 0.4, 0.85);
+                } else {
+                    p.vx += (p.originX - p.x) * 0.008;
+                    p.vy += (p.originY - p.y) * 0.008;
+                    p.opacity += (p.baseOpacity - p.opacity) * 0.05;
+                }
+                p.vx *= 0.88;
+                p.vy *= 0.88;
+                p.x = Math.max(0, Math.min(W, p.x + p.vx));
+                p.y = Math.max(0, Math.min(H, p.y + p.vy));
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.globalAlpha = p.opacity;
+                ctx.fill();
+            });
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+    </script>
+</body>
+
+</html>

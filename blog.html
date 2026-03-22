@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Blog - AIWebDeveloper</title>
+    <meta name="description" content="Tutorials, ideas, and strategies covering web development, AI, and continuous learning." />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        background: "#0a0a0f", surface: "#111118", primary: "#4285f4",
+                        "text-muted": "rgba(232,232,240,0.5)", "border-subtle": "rgba(255,255,255,0.08)"
+                    },
+                    fontFamily: {
+                        headline: ['"Google Sans"', '"DM Sans"', "Inter", "sans-serif"],
+                        body: ['"Google Sans"', '"DM Sans"', "Inter", "sans-serif"],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { cursor: auto; }
+        body { background-color: #0a0a0f; color: #ffffff; overflow-x: hidden; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        html { scroll-behavior: smooth; }
+        #particleCanvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 999; }
+        @keyframes smoothFade { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .reveal { animation: smoothFade 0.8s cubic-bezier(0.5, 0, 0, 1) forwards; }
+        .glass-nav { background: rgba(10,10,15,0.7); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .glow-card { background: #111118; border: 1px solid rgba(255,255,255,0.08); position: relative; border-radius: 16px; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .glow-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, #4285f4, transparent); opacity: 0; transition: opacity 0.3s ease; }
+        .glow-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .glow-card:hover::before { opacity: 1; }
+        .glow-card img { transition: transform 0.5s ease; }
+        .glow-card:hover img { transform: scale(1.04); }
+        .btn-primary { background: linear-gradient(90deg, #4285f4 0%, #2b65d9 100%); color: white; border-radius: 9999px; font-weight: 600; transition: opacity 0.2s ease, transform 0.2s ease; }
+        .btn-primary:active { transform: scale(0.95); }
+        #loader { position: fixed; inset: 0; z-index: 99999; background: #0a0a0f; display: flex; align-items: center; justify-content: center; transition: opacity 0.5s ease-out; pointer-events: none; }
+        .spinner { width: 40px; height: 40px; border: 4px solid #111118; border-top-color: #4285f4; border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        #mobile-menu { transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out; transform: translateY(-100%); opacity: 0; pointer-events: none; }
+        #mobile-menu.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+        .card-link { text-decoration: none; display: flex; flex-direction: column; flex-grow: 1; }
+        .coming-soon { opacity: 0.5; }
+        .badge-live { display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(66,133,244,0.15); color: #4285f4; border: 1px solid rgba(66,133,244,0.3); border-radius: 4px; padding: 1px 6px; margin-left: 6px; vertical-align: middle; }
+    </style>
+</head>
+<body class="bg-background font-body text-text-muted antialiased flex flex-col min-h-screen relative">
+    <canvas id="particleCanvas"></canvas>
+    <div id="loader"><div class="spinner"></div></div>
+
+    <nav class="fixed top-0 w-full z-50 glass-nav">
+        <div class="flex justify-between items-center max-w-7xl mx-auto px-6 h-16">
+            <div class="flex items-center gap-8">
+                <span class="text-2xl font-bold tracking-tighter text-white font-headline">AIWebDeveloper</span>
+                <div class="hidden md:flex items-center gap-6">
+                    <a class="font-headline font-semibold tracking-tight text-text-muted hover:text-white transition-colors duration-200" href="index.html">Home</a>
+                    <a class="font-headline font-semibold tracking-tight text-white relative after:content-[''] after:absolute after:-bottom-1 after:left-1/2 after:-translate-x-1/2 after:w-1 after:h-1 after:bg-[#4285f4] after:rounded-full" href="blog.html">Blog</a>
+                    <a class="font-headline font-semibold tracking-tight text-text-muted hover:text-white transition-colors duration-200" href="resources.html">Resources</a>
+                    <a class="font-headline font-semibold tracking-tight text-text-muted hover:text-white transition-colors duration-200" href="about.html">About</a>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <button id="mobile-menu-btn" class="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-surface hover:bg-border-subtle transition-colors text-white">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="md:hidden fixed inset-x-0 top-16 bg-[#0a0a0f]/95 backdrop-blur-xl border-b border-border-subtle shadow-xl p-6 flex flex-col gap-4 z-40">
+            <a class="font-headline font-semibold tracking-tight text-text-muted hover:text-white transition-colors duration-200" href="index.html">Home</a>
+            <a class="font-headline font-semibold tracking-tight text-white" href="blog.html">Blog</a>
+            <a class="font-headline font-semibold tracking-tight text-text-muted hover:text-white transition-colors duration-200" href="resources.html">Resources</a>
+            <a class="font-headline font-semibold tracking-tight text-text-muted hover:text-white transition-colors duration-200" href="about.html">About</a>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-24 flex-grow relative z-10 w-full overflow-hidden">
+        <section class="max-w-7xl mx-auto px-6">
+            <div class="mb-16 reveal">
+                <span class="text-primary font-bold tracking-widest text-xs uppercase">All Articles</span>
+                <h1 class="mt-2 font-headline text-4xl md:text-5xl font-semibold tracking-tight text-white">The Blog</h1>
+                <p class="mt-4 text-text-muted max-w-2xl text-lg">Tutorials, ideas, and strategies covering web development, AI, and continuous learning.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+
+                <!-- Card 1 — LIVE -->
+                <div class="flex flex-col glow-card reveal">
+                    <a href="semantic-html-article.html" class="card-link">
+                        <div class="aspect-[16/10] overflow-hidden">
+                            <img alt="HTML Basics" class="w-full h-full object-cover" loading="lazy"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrhm6NXSUoWjA_VLDA7Tgl6QnPeg8FWBQT__KEFpkjBkGeBkFQuGTtMUfZwZGpY0KuFxIYEOeZw2XUveasO-T0TrPV751mygLFYf6XaEM3F12qElZ8eZpcN_79jqnsZ0jM_TpjflkMazH8FaGGwGCZy8rLIsR8ESVuLGLhUPQzPscXpd3fpokPDZI3JwqSuGhsTB-7ZB-3Kdr5nSsc3lt2e5VE_BrdyojBrdVd0d8fuZe3C5Vwk8HnnnAVXHxbd4QGFgGQmBV06dE" />
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <span class="text-[10px] font-bold tracking-[0.2em] text-primary uppercase mb-2">HTML</span>
+                            <h3 class="font-headline text-lg font-semibold text-white mb-3 leading-snug">The Architecture of Clean Semantic HTML</h3>
+                            <p class="text-text-muted text-sm leading-relaxed mb-4 flex-grow">Learn how to structure your documents for accessibility, SEO, and developer maintainability.</p>
+                            <span class="text-primary text-sm font-bold flex items-center gap-1">Read More <span class="material-symbols-outlined text-base">chevron_right</span></span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Card 2 — LIVE -->
+                <div class="flex flex-col glow-card reveal">
+                    <a href="how-to-learn-ai-2026.html" class="card-link">
+                        <div class="aspect-[16/10] overflow-hidden flex items-center justify-center relative">
+                            <div class="absolute inset-0" style="background: linear-gradient(135deg, #0d1f3e, #0a1628);"></div>
+                            <span class="material-symbols-outlined text-primary/60 text-6xl relative z-10">psychology</span>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <span class="text-[10px] font-bold tracking-[0.2em] text-primary uppercase mb-2">AI</span>
+                            <h3 class="font-headline text-lg font-semibold text-white mb-3 leading-snug">How to Learn AI in 2026</h3>
+                            <p class="text-text-muted text-sm leading-relaxed mb-4 flex-grow">A practical sequence — what to learn, in what order, and why. No fluff, no false promises.</p>
+                            <span class="text-primary text-sm font-bold flex items-center gap-1">Read More <span class="material-symbols-outlined text-base">chevron_right</span></span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Card 3 — LIVE -->
+                <div class="flex flex-col glow-card reveal">
+                    <a href="best-cloud-platforms-ai.html" class="card-link">
+                        <div class="aspect-[16/10] overflow-hidden flex items-center justify-center relative">
+                            <div class="absolute inset-0" style="background: linear-gradient(135deg, #0d2137, #0a1628);"></div>
+                            <span class="material-symbols-outlined text-primary/60 text-6xl relative z-10">cloud</span>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <span class="text-[10px] font-bold tracking-[0.2em] text-primary uppercase mb-2">Cloud · AI</span>
+                            <h3 class="font-headline text-lg font-semibold text-white mb-3 leading-snug">Best Cloud Platforms for AI Projects in 2026</h3>
+                            <p class="text-text-muted text-sm leading-relaxed mb-4 flex-grow">AWS, Google Cloud, or Azure? An honest comparison for developers building AI applications.</p>
+                            <span class="text-primary text-sm font-bold flex items-center gap-1">Read More <span class="material-symbols-outlined text-base">chevron_right</span></span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Card 4 — LIVE -->
+                <div class="flex flex-col glow-card reveal">
+                    <a href="web-dev-roadmap-beginners.html" class="card-link">
+                        <div class="aspect-[16/10] overflow-hidden">
+                            <img alt="Web Dev Roadmap" class="w-full h-full object-cover" loading="lazy"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAY_JCeiv-jusEnrnaAg2xKv8nDE8B5uT9_CXgkVT_OSQ4XiPm12kBxYE3gL-N9G8hhSzCBasCW8kll63dnEKpaLk8dsgervNeEmImVfMKB2vuH_ntZKtOYsIumtLSjAcUO4gKwZX_lI5M6YFmYOaAw-VGG3G-dvG6-RsMaPVuu5NsKYIEwQh7tjZe3eMlsaD5WtG_C8qW-myIsFkJ09OHKT-vzraZwOG2YizA-l_COdy_SqEFPwIgaB1WGdnxhZ7VNwDgYcL2nNdE" />
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <span class="text-[10px] font-bold tracking-[0.2em] text-primary uppercase mb-2">Roadmap</span>
+                            <h3 class="font-headline text-lg font-semibold text-white mb-3 leading-snug">Web Dev Roadmap for Beginners in 2026</h3>
+                            <p class="text-text-muted text-sm leading-relaxed mb-4 flex-grow">Six stages, clear scope, honest time estimates. From zero to deployed project.</p>
+                            <span class="text-primary text-sm font-bold flex items-center gap-1">Read More <span class="material-symbols-outlined text-base">chevron_right</span></span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Card 5 — Coming Soon -->
+                <div class="flex flex-col glow-card reveal coming-soon">
+                    <div class="aspect-[16/10] overflow-hidden flex items-center justify-center" style="background:#111118;">
+                        <span class="material-symbols-outlined text-white/30 text-6xl">code_blocks</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <span class="text-[10px] font-bold tracking-[0.2em] text-primary uppercase mb-2">Frameworks</span>
+                        <h3 class="font-headline text-lg font-semibold text-white mb-3 leading-snug">React vs. Vanilla JS in 2026</h3>
+                        <p class="text-text-muted text-sm leading-relaxed mb-4 flex-grow">When do you actually need a framework? Exploring the cost of abstractions.</p>
+                        <span class="text-text-muted text-sm flex items-center gap-1">Coming Soon</span>
+                    </div>
+                </div>
+
+                <!-- Card 6 — Coming Soon -->
+                <div class="flex flex-col glow-card reveal coming-soon">
+                    <div class="aspect-[16/10] overflow-hidden flex items-center justify-center" style="background: linear-gradient(135deg, #0d1f3e, #0a1628);">
+                        <span class="material-symbols-outlined text-primary/50 text-6xl">api</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <span class="text-[10px] font-bold tracking-[0.2em] text-primary uppercase mb-2">Backend</span>
+                        <h3 class="font-headline text-lg font-semibold text-white mb-3 leading-snug">Understanding REST APIs</h3>
+                        <p class="text-text-muted text-sm leading-relaxed mb-4 flex-grow">The backbone of the web. How applications talk to each other under the hood.</p>
+                        <span class="text-text-muted text-sm flex items-center gap-1">Coming Soon</span>
+                    </div>
+                </div>
+
+                <!-- Card 7 — Coming Soon -->
+                <div class="flex flex-col glow-card reveal coming-soon">
+                    <div class="aspect-[16/10] overflow-hidden flex items-center justify-center" style="background: linear-gradient(135deg, #1a2e1a, #0d1f0d);">
+                        <span class="material-symbols-outlined text-green-400/50 text-6xl">database</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <span class="text-[10px] font-bold tracking-[0.2em] text-primary uppercase mb-2">Databases</span>
+                        <h3 class="font-headline text-lg font-semibold text-white mb-3 leading-snug">SQL vs NoSQL For Beginners</h3>
+                        <p class="text-text-muted text-sm leading-relaxed mb-4 flex-grow">Making the right choice for your next beginner project without over-engineering.</p>
+                        <span class="text-text-muted text-sm flex items-center gap-1">Coming Soon</span>
+                    </div>
+                </div>
+
+                <!-- Card 8 — Coming Soon -->
+                <div class="flex flex-col glow-card reveal coming-soon">
+                    <div class="aspect-[16/10] overflow-hidden flex items-center justify-center" style="background:#111118;">
+                        <span class="material-symbols-outlined text-white/30 text-6xl">public</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <span class="text-[10px] font-bold tracking-[0.2em] text-primary uppercase mb-2">Deployment</span>
+                        <h3 class="font-headline text-lg font-semibold text-white mb-3 leading-snug">Deploying Your First Site</h3>
+                        <p class="text-text-muted text-sm leading-relaxed mb-4 flex-grow">From local machine to the World Wide Web in under 15 minutes.</p>
+                        <span class="text-text-muted text-sm flex items-center gap-1">Coming Soon</span>
+                    </div>
+                </div>
+
+                <!-- Card 9 — Coming Soon -->
+                <div class="flex flex-col glow-card reveal coming-soon">
+                    <div class="aspect-[16/10] overflow-hidden flex items-center justify-center" style="background:#111118;">
+                        <span class="material-symbols-outlined text-white/30 text-6xl">brush</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <span class="text-[10px] font-bold tracking-[0.2em] text-primary uppercase mb-2">Design</span>
+                        <h3 class="font-headline text-lg font-semibold text-white mb-3 leading-snug">Basic UI/UX for Developers</h3>
+                        <p class="text-text-muted text-sm leading-relaxed mb-4 flex-grow">Simple rules to make your next side project look professional and polished.</p>
+                        <span class="text-text-muted text-sm flex items-center gap-1">Coming Soon</span>
+                    </div>
+                </div>
+
+                <!-- Card 10 — Coming Soon -->
+                <div class="flex flex-col glow-card reveal coming-soon">
+                    <div class="aspect-[16/10] overflow-hidden flex items-center justify-center" style="background: linear-gradient(135deg, #1a1a3e, #0d0d2e);">
+                        <span class="material-symbols-outlined text-purple-400/50 text-6xl">psychology</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <span class="text-[10px] font-bold tracking-[0.2em] text-primary uppercase mb-2">Soft Skills</span>
+                        <h3 class="font-headline text-lg font-semibold text-white mb-3 leading-snug">Combating Imposter Syndrome</h3>
+                        <p class="text-text-muted text-sm leading-relaxed mb-4 flex-grow">Everyone feels like a fake sometimes. Here's how to push through it and keep learning.</p>
+                        <span class="text-text-muted text-sm flex items-center gap-1">Coming Soon</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="w-full relative z-10 py-12 border-t border-border-subtle bg-[#050508] mt-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-7xl mx-auto px-6">
+            <div class="flex flex-col gap-4">
+                <span class="text-lg font-bold text-white font-headline">AIWebDeveloper</span>
+                <p class="text-text-muted font-body text-sm antialiased max-w-sm">Empowering the next generation of web architects through editorial precision and expert-led education.</p>
+                <span class="text-text-muted/60 font-body text-xs antialiased mt-4">© 2026 AIWebDeveloper.</span>
+            </div>
+            <div class="flex flex-col md:items-end gap-6">
+                <div class="flex flex-wrap gap-6 md:justify-end">
+                    <a class="text-text-muted font-body text-sm antialiased hover:text-white transition-colors" href="#">Privacy Policy</a>
+                    <a class="text-text-muted font-body text-sm antialiased hover:text-white transition-colors" href="#">Contact</a>
+                </div>
+                <div class="flex gap-4">
+                    <a class="w-10 h-10 rounded-full bg-surface border border-border-subtle flex items-center justify-center text-text-muted hover:text-primary transition-colors" href="#">
+                        <span class="material-symbols-outlined text-xl">terminal</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('load', () => { const l = document.getElementById('loader'); if(l){l.style.opacity='0';setTimeout(()=>l.remove(),500);} });
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        if(btn&&menu){btn.addEventListener('click',()=>{menu.classList.toggle('open');const i=btn.querySelector('span');if(i)i.textContent=menu.classList.contains('open')?'close':'menu';});}
+        const canvas=document.getElementById('particleCanvas'),ctx=canvas.getContext('2d');
+        let W=canvas.width=window.innerWidth,H=canvas.height=window.innerHeight,mx=W/2,my=H/2,over=false;
+        window.addEventListener('resize',()=>{W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight});
+        window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;over=true});
+        window.addEventListener('mouseleave',()=>over=false);
+        const pts=Array.from({length:400},()=>{const x=Math.random()*W,y=Math.random()*H;return{x,y,ox:x,oy:y,vx:0,vy:0,r:Math.random()*.8+.2,o:Math.random()*.3+.1,bo:Math.random()*.3+.1,c:['#4285f4','#8ab4f8','#6ba3f5','#3a7bd5'][Math.floor(Math.random()*4)]}});
+        (function draw(){ctx.clearRect(0,0,W,H);pts.forEach(p=>{const dx=mx-p.x,dy=my-p.y,d=Math.sqrt(dx*dx+dy*dy);if(over&&d<200){const f=(200-d)/200;d<70?(p.vx-=(dx/d)*1.5*f,p.vy-=(dy/d)*1.5*f):(p.vx+=(dx/d)*.8*f,p.vy+=(dy/d)*.8*f);p.o=Math.min(p.bo+f*.4,.85)}else{p.vx+=(p.ox-p.x)*.008;p.vy+=(p.oy-p.y)*.008;p.o+=(p.bo-p.o)*.05}p.vx*=.88;p.vy*=.88;p.x=Math.max(0,Math.min(W,p.x+p.vx));p.y=Math.max(0,Math.min(H,p.y+p.vy));ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=p.c;ctx.globalAlpha=p.o;ctx.fill()});ctx.globalAlpha=1;requestAnimationFrame(draw)})();
+    </script>
+</body>
+</html>

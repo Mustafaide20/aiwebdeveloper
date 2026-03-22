@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Architecture of Clean Semantic HTML | AIWebDeveloper</title>
+    <meta name="description" content="Most developers write HTML that works. Few write HTML that communicates. A practical guide to semantic structure, with AI prompts and tools." />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The Architecture of Clean Semantic HTML","author":{"@type":"Person","name":"AIWebDeveloper"},"datePublished":"2026-03-21"}</script>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+:root{--bg:#0f0f13;--surface:#16161c;--surface2:#1c1c24;--accent:#4285f4;--text:#e8e8f0;--text-muted:rgba(232,232,240,0.55);--text-faint:rgba(232,232,240,0.3);--border:rgba(255,255,255,0.07);--code-bg:#0d1117;--serif:'Lora',Georgia,serif;--sans:'DM Sans',sans-serif;--mono:'JetBrains Mono',monospace;--w:680px}
+*{margin:0;padding:0;box-sizing:border-box;cursor:auto}
+html{scroll-behavior:smooth;font-size:18px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.7;overflow-x:hidden}
+#progress{position:fixed;top:0;left:0;height:2px;background:var(--accent);z-index:999;width:0%;transition:width .1s linear}
+#particleCanvas{position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:0;opacity:.6}
+nav{position:fixed;top:0;width:100%;z-index:50;background:rgba(15,15,19,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:860px;margin:0 auto;padding:0 2rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:var(--sans);font-weight:600;font-size:.95rem;color:var(--text);text-decoration:none}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{color:var(--text-muted);text-decoration:none;font-size:.85rem;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+main{position:relative;z-index:10}
+.article-header{max-width:var(--w);margin:0 auto;padding:7rem 2rem 3rem}
+.article-meta{display:flex;align-items:center;gap:.75rem;margin-bottom:1.75rem}
+.tag{font-family:var(--mono);font-size:.7rem;font-weight:500;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+.dot{color:var(--text-faint);font-size:.6rem}
+.meta-text{font-size:.82rem;color:var(--text-faint)}
+h1{font-family:var(--serif);font-size:clamp(2rem,5vw,2.75rem);font-weight:700;line-height:1.2;color:#fff;letter-spacing:-.02em;margin-bottom:1.25rem}
+.article-intro{font-family:var(--serif);font-size:1.1rem;color:var(--text-muted);line-height:1.8;font-style:italic;border-bottom:1px solid var(--border);padding-bottom:2rem}
+.article-body{max-width:var(--w);margin:0 auto;padding:0 2rem 6rem}
+.article-body p{font-family:var(--serif);font-size:1rem;color:var(--text-muted);line-height:1.85;margin-bottom:1.5rem}
+.article-body p strong{color:var(--text);font-weight:600}
+.article-body p em{color:var(--text);font-style:italic}
+.article-body h2{font-family:var(--serif);font-size:1.5rem;font-weight:700;color:#fff;margin:3.5rem 0 1.25rem;letter-spacing:-.02em;line-height:1.3}
+.article-body h3{font-family:var(--sans);font-size:.72rem;font-weight:600;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin:2.5rem 0 .75rem}
+.pullquote{border-left:3px solid var(--accent);padding:.25rem 0 .25rem 1.5rem;margin:2.5rem 0}
+.pullquote p{font-family:var(--serif);font-size:1.15rem!important;color:var(--text)!important;font-style:italic;line-height:1.65!important;margin:0!important}
+.article-body code{font-family:var(--mono);font-size:.8em;background:var(--surface2);color:#8ab4f8;padding:2px 7px;border-radius:4px}
+.code-block{background:var(--code-bg);border:1px solid var(--border);border-radius:10px;margin:2rem 0;overflow:hidden}
+.code-block-header{display:flex;align-items:center;justify-content:space-between;padding:.6rem 1rem;background:rgba(255,255,255,.03);border-bottom:1px solid var(--border)}
+.code-lang-label{font-family:var(--mono);font-size:.68rem;color:var(--text-faint);letter-spacing:.06em;text-transform:uppercase}
+.copy-btn{font-family:var(--mono);font-size:.68rem;color:var(--text-faint);background:none;border:1px solid var(--border);border-radius:4px;padding:2px 8px;cursor:pointer;transition:all .2s}
+.copy-btn:hover{color:var(--text);border-color:rgba(255,255,255,.2)}
+.code-block pre{padding:1.25rem 1.5rem;overflow-x:auto;font-family:var(--mono);font-size:.82rem;line-height:1.75}
+.hl-tag{color:#e06c75}.hl-attr{color:#d19a66}.hl-val{color:#98c379}.hl-comment{color:#4b5363;font-style:italic}.hl-text{color:#abb2bf}
+.code-compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:2rem 0}
+@media(max-width:600px){.code-compare{grid-template-columns:1fr}}
+.code-compare .label{font-family:var(--mono);font-size:.68rem;padding:.5rem 1rem;border-bottom:1px solid var(--border)}
+.bad .label{color:#f87171;background:rgba(239,68,68,.06)}.good .label{color:#34d399;background:rgba(52,211,153,.06)}
+.bad{border-color:rgba(239,68,68,.2)!important}.good{border-color:rgba(52,211,153,.2)!important}
+.callout{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.25rem 1.5rem;margin:2rem 0}
+.callout-label{font-family:var(--mono);font-size:.68rem;color:var(--text-faint);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem;display:block}
+.callout p{font-family:var(--sans)!important;font-size:.9rem!important;margin:0!important;line-height:1.65!important}
+.prompt-card{background:var(--surface);border:1px solid rgba(66,133,244,.2);border-radius:10px;margin:1.5rem 0;overflow:hidden}
+.prompt-card-header{display:flex;align-items:center;justify-content:space-between;padding:.65rem 1.25rem;border-bottom:1px solid var(--border)}
+.prompt-label{font-family:var(--mono);font-size:.68rem;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.prompt-text{padding:1.1rem 1.25rem;font-family:var(--mono);font-size:.82rem;color:var(--text-muted);line-height:1.75;white-space:pre-wrap}
+.tool-mention{display:inline-flex;align-items:center;gap:.4rem;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:2px 10px;font-family:var(--mono);font-size:.78rem;color:var(--text);text-decoration:none;white-space:nowrap;transition:border-color .2s}
+.tool-mention:hover{border-color:rgba(255,255,255,.18)}
+.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:2rem 0}
+@media(max-width:580px){.tools-grid{grid-template-columns:1fr}}
+.tool-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem;transition:border-color .2s;text-decoration:none;display:block}
+.tool-card:hover{border-color:rgba(255,255,255,.15)}
+.tool-card-name{font-family:var(--sans);font-size:.9rem;font-weight:600;color:var(--text);margin-bottom:.35rem}
+.tool-card-desc{font-family:var(--sans);font-size:.82rem;color:var(--text-muted);line-height:1.55;margin-bottom:.6rem}
+.tool-card-tag{font-family:var(--mono);font-size:.65rem;color:var(--text-faint);letter-spacing:.06em;text-transform:uppercase}
+.tool-card-affiliate{font-family:var(--mono);font-size:.65rem;color:var(--accent);letter-spacing:.06em;margin-top:.5rem;display:block}
+.affiliate-mention{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem 1.5rem;margin:2.5rem 0;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.affiliate-mention p{font-family:var(--sans)!important;font-size:.88rem!important;color:var(--text-muted)!important;margin:0!important;line-height:1.5!important}
+.affiliate-mention strong{color:var(--text)!important}
+.affiliate
+.btn-inline{flex-shrink:0;background:var(--accent);color:#fff;font-family:var(--sans);font-size:.82rem;font-weight:600;padding:.5rem 1.25rem;border-radius:6px;text-decoration:none;transition:opacity .2s;white-space:nowrap}
+.btn-inline:hover{opacity:.85}
+.divider{width:40px;height:1px;background:var(--border);margin:3rem 0}
+.section-num{font-family:var(--mono);font-size:.68rem;color:var(--text-faint);letter-spacing:.1em;display:block;margin-bottom:.4rem}
+.article-nav{display:flex;justify-content:space-between;padding:2rem 0 0;border-top:1px solid var(--border);margin-top:4rem}
+.article-nav a{color:var(--text-faint);font-size:.85rem;text-decoration:none;transition:color .2s}
+.article-nav a:hover{color:var(--text)}
+footer{position:relative;z-index:10;border-top:1px solid var(--border);padding:2.5rem 2rem;background:var(--bg)}
+.footer-inner{max-width:860px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+footer a{color:var(--text-faint);font-size:.82rem;text-decoration:none;transition:color .2s}
+footer a:hover{color:var(--text)}
+footer span{color:var(--text-faint);font-size:.78rem}
+@media(max-width:640px){.article-header,.article-body{padding-left:1.25rem;padding-right:1.25rem}.nav-links{display:none}.affiliate-mention{flex-direction:column;align-items:flex-start}}
+    </style>
+</head>
+<body>
+<div id="progress"></div>
+<canvas id="particleCanvas"></canvas>
+
+<nav>
+    <div class="nav-inner">
+        <a href="index.html" class="nav-logo">AIWebDeveloper</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="blog.html" class="active">Blog</a>
+            <a href="resources.html">Resources</a>
+            <a href="about.html">About</a>
+        </div>
+    </div>
+</nav>
+
+<main>
+<article>
+<header class="article-header">
+    <div class="article-meta">
+        <span class="tag">HTML</span>
+        <span class="dot">·</span>
+        <span class="meta-text">March 21, 2026</span>
+        <span class="dot">·</span>
+        <span class="meta-text">10 min read</span>
+    </div>
+    <h1>The Architecture of<br>Clean Semantic HTML</h1>
+    <p class="article-intro">
+        Most developers write HTML that works. Few write HTML that communicates.
+        The difference is not about memorizing tags — it is about understanding
+        that every element is a statement about meaning, not just appearance.
+    </p>
+</header>
+
+<div class="article-body">
+
+    <p>
+        A non-semantic codebase is full of <code>&lt;div&gt;</code> elements stacked inside each other.
+        It renders correctly. The layout holds. But when a search engine crawler reads it,
+        or a screen reader tries to navigate it, or another developer opens it for the first time —
+        the structure communicates nothing. Everything is present. Nothing is labeled.
+    </p>
+
+    <p>
+        Think of the difference this way: a physical book and a well-structured ebook both contain
+        the same words. But the ebook has chapters the device can jump to, headings a reader can scan,
+        and metadata a library catalog can index. The content is identical. The <em>structure</em>
+        is what makes one useful to machines and the other invisible to them.
+        Semantic HTML is how you give your web page that structure.
+    </p>
+
+    <div class="pullquote">
+        <p>"HTML tags are not just containers. They are contracts between your document and every system that reads it — browsers, crawlers, screen readers, and developers."</p>
+    </div>
+
+    <p>
+        This article covers what semantic HTML means in practice, which patterns separate
+        well-structured code from div soup, and how to use AI tools and prompts
+        to write better HTML from day one.
+    </p>
+
+    <div class="divider"></div>
+
+    <span class="section-num">01</span>
+    <h2>What semantic actually means</h2>
+
+    <p>
+        The word semantic comes from the Greek <em>semantikos</em> — "significant," "meaningful."
+        In HTML, it means choosing tags based on what the content <em>is</em>,
+        not just how it should look.
+    </p>
+
+    <p>
+        A <code>&lt;div&gt;</code> is a generic container. It carries no inherent meaning.
+        A <code>&lt;nav&gt;</code> is a navigation landmark. A <code>&lt;article&gt;</code>
+        is self-contained content that makes sense on its own.
+        Both can be styled to look identical on screen —
+        but only one communicates its purpose to the systems that read your HTML.
+    </p>
+
+    <div class="code-compare">
+        <div class="code-block bad">
+            <div class="label">Non-semantic</div>
+            <pre><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"header"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"nav"</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"nav-item"</span><span class="hl-tag">&gt;</span>
+      Home
+    <span class="hl-tag">&lt;/div&gt;</span>
+  <span class="hl-tag">&lt;/div&gt;</span>
+<span class="hl-tag">&lt;/div&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"content"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"title"</span><span class="hl-tag">&gt;</span>
+    My Article
+  <span class="hl-tag">&lt;/div&gt;</span>
+<span class="hl-tag">&lt;/div&gt;</span></pre>
+        </div>
+        <div class="code-block good">
+            <div class="label">Semantic</div>
+            <pre><span class="hl-tag">&lt;header&gt;</span>
+  <span class="hl-tag">&lt;nav&gt;</span>
+    <span class="hl-tag">&lt;a</span> <span class="hl-attr">href</span>=<span class="hl-val">"/"</span><span class="hl-tag">&gt;</span>
+      Home
+    <span class="hl-tag">&lt;/a&gt;</span>
+  <span class="hl-tag">&lt;/nav&gt;</span>
+<span class="hl-tag">&lt;/header&gt;</span>
+<span class="hl-tag">&lt;main&gt;</span>
+  <span class="hl-tag">&lt;article&gt;</span>
+    <span class="hl-tag">&lt;h1&gt;</span>My Article<span class="hl-tag">&lt;/h1&gt;</span>
+  <span class="hl-tag">&lt;/article&gt;</span>
+<span class="hl-tag">&lt;/main&gt;</span></pre>
+        </div>
+    </div>
+
+    <p>
+        Both render identically. But the semantic version gives every consuming system —
+        Google, screen readers, browser extensions, other developers —
+        a map of the document's intent.
+    </p>
+
+    <span class="section-num">02</span>
+    <h2>Why it matters beyond the browser</h2>
+
+    <h3>Search engines</h3>
+    <p>
+        Google's crawler does not see your page visually. It reads the HTML.
+        When it encounters a <code>&lt;article&gt;</code>, it understands that content as primary and indexable.
+        When it reads a proper heading hierarchy from <code>&lt;h1&gt;</code> downward,
+        it builds a map of your page's topic structure.
+        Semantic HTML is not a Google ranking trick — it is the foundation
+        that makes your content legible to automated systems in the first place.
+    </p>
+
+    <h3>Accessibility</h3>
+    <p>
+        Screen readers announce elements by their semantic role.
+        A <code>&lt;button&gt;</code> is announced as "button" — keyboard-navigable by default.
+        A <code>&lt;div&gt;</code> styled to look like a button is announced as nothing.
+        Users relying on assistive technology encounter a blank.
+        According to the WebAIM Million report, over 96% of homepage audits detect
+        accessibility failures — most of which trace back to structural HTML decisions.
+    </p>
+
+    <div class="callout">
+        <span class="callout-label">One rule worth remembering</span>
+        <p>Use exactly <strong>one <code>&lt;h1&gt;</code> per page</strong>. It is your document's primary topic declaration. Every other heading cascades from it: <code>&lt;h2&gt;</code> for major sections, <code>&lt;h3&gt;</code> for subsections. Breaking this hierarchy produces no visible error — it just silently degrades your document's structure for search engines and screen readers alike.</p>
+    </div>
+
+    <span class="section-num">03</span>
+    <h2>The elements that cover 90% of real pages</h2>
+
+    <p>
+        HTML5 introduced dozens of semantic elements. In practice,
+        the following twelve appear in nearly every well-structured page.
+    </p>
+
+    <div class="code-block">
+        <div class="code-block-header">
+            <span class="code-lang-label">html — semantic reference</span>
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        </div>
+        <pre><span class="hl-comment">&lt;!-- Document landmarks --&gt;</span>
+<span class="hl-tag">&lt;header&gt;</span>     <span class="hl-comment">Top of page or section</span>
+<span class="hl-tag">&lt;nav&gt;</span>        <span class="hl-comment">Major navigation only — not every link group</span>
+<span class="hl-tag">&lt;main&gt;</span>       <span class="hl-comment">Primary content — one per document</span>
+<span class="hl-tag">&lt;aside&gt;</span>      <span class="hl-comment">Related but secondary — sidebar, callout</span>
+<span class="hl-tag">&lt;footer&gt;</span>     <span class="hl-comment">Bottom of page or section</span>
+
+<span class="hl-comment">&lt;!-- Content structure --&gt;</span>
+<span class="hl-tag">&lt;article&gt;</span>    <span class="hl-comment">Self-contained — makes sense removed from context</span>
+<span class="hl-tag">&lt;section&gt;</span>    <span class="hl-comment">Thematic grouping — should have its own heading</span>
+<span class="hl-tag">&lt;figure&gt;</span>     <span class="hl-comment">Image, diagram, or code with optional caption</span>
+<span class="hl-tag">&lt;figcaption&gt;</span> <span class="hl-comment">Caption for a figure element</span>
+
+<span class="hl-comment">&lt;!-- Inline semantics --&gt;</span>
+<span class="hl-tag">&lt;time&gt;</span>       <span class="hl-comment">Dates — always add datetime attribute for machines</span>
+<span class="hl-tag">&lt;address&gt;</span>    <span class="hl-comment">Contact info for nearest article or body</span>
+<span class="hl-tag">&lt;mark&gt;</span>       <span class="hl-comment">Highlighted text — relevant to search or context</span></pre>
+    </div>
+
+    <p>
+        The distinction between <code>&lt;article&gt;</code> and <code>&lt;section&gt;</code> is worth pausing on.
+        An article makes sense in isolation — a blog post, a product card, a news item.
+        A section is part of something larger and relies on surrounding context.
+        A blog post is an article. The comments thread below it is a section.
+    </p>
+
+    <div class="divider"></div>
+
+    <span class="section-num">04</span>
+    <h2>AI prompts for learning and reviewing HTML</h2>
+
+    <p>
+        One of the most practical uses of AI for web development is code review.
+        Instead of publishing a page and discovering structural issues later,
+        you can run your HTML through a model before it ships.
+        The following prompts work well with Claude or ChatGPT.
+    </p>
+
+    <h3>To understand a concept</h3>
+    <div class="prompt-card">
+        <div class="prompt-card-header">
+            <span class="prompt-label">Prompt — Concept</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">copy</button>
+        </div>
+        <div class="prompt-text">Explain the difference between &lt;article&gt; and &lt;section&gt; in HTML5. Give me two concrete examples where choosing the wrong one would matter — one for SEO and one for accessibility. Then quiz me with a code snippet.</div>
+    </div>
+
+    <h3>To review existing code</h3>
+    <div class="prompt-card">
+        <div class="prompt-card-header">
+            <span class="prompt-label">Prompt — Review</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">copy</button>
+        </div>
+        <div class="prompt-text">Review this HTML for semantic issues. For every non-semantic pattern, explain: (1) what the problem is, (2) what tag should replace it, and (3) why that change matters for real users or search engines.
+
+[paste your HTML here]</div>
+    </div>
+
+    <h3>To generate a correct structure from scratch</h3>
+    <div class="prompt-card">
+        <div class="prompt-card-header">
+            <span class="prompt-label">Prompt — Generation</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">copy</button>
+        </div>
+        <div class="prompt-text">Write a semantic HTML5 skeleton for a blog article page. Include: a site header with navigation, a main article with author metadata using the address tag, a related posts sidebar using aside, and a footer. Add a comment above each element explaining why that specific tag was chosen over a generic div.</div>
+    </div>
+
+    <h3>To check accessibility</h3>
+    <div class="prompt-card">
+        <div class="prompt-card-header">
+            <span class="prompt-label">Prompt — Accessibility</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">copy</button>
+        </div>
+        <div class="prompt-text">Walk me through how a screen reader would announce each element in this HTML, in order. Point out anything that would be confusing or completely silent to a visually impaired user, and show me the corrected version.
+
+[paste your HTML here]</div>
+    </div>
+
+    <div class="callout">
+        <span class="callout-label">Getting more depth from these prompts</span>
+        <p>After any AI response, follow up with: <code>"Now give me a harder exercise on the same topic."</code> Models calibrate their responses to the level of the conversation — pushing further consistently yields better learning material.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <span class="section-num">05</span>
+    <h2>Tools for writing better HTML in 2026</h2>
+
+    <p>
+        These tools cover the full HTML workflow — from generating structure to validating the result.
+        Each has a distinct role. The first four are free. The last two are paid learning platforms
+        worth the investment if you want to go beyond basics.
+    </p>
+
+    <h3>Free workflow tools</h3>
+
+    <div class="tools-grid">
+
+        <a href="https://claude.ai" target="_blank" rel="noopener" class="tool-card">
+            <div class="tool-card-name">Claude</div>
+            <div class="tool-card-desc">Best for explaining concepts, reviewing code for semantic issues, and debugging accessibility problems. Gives detailed reasoning, not just answers.</div>
+            <span class="tool-card-tag">Free tier available</span>
+        </a>
+
+        <a href="https://cursor.com" target="_blank" rel="noopener" class="tool-card">
+            <div class="tool-card-name">Cursor</div>
+            <div class="tool-card-desc">AI-powered editor that autocompletes semantic tags in context, suggests ARIA attributes for interactive elements, and catches structural mistakes inline.</div>
+            <span class="tool-card-tag">Free tier available</span>
+        </a>
+
+        <a href="https://antigravity.google" target="_blank" rel="noopener" class="tool-card">
+            <div class="tool-card-name">Google Antigravity</div>
+            <div class="tool-card-desc">Agent-based IDE that generates full page structures from a description. Useful for producing a semantically correct starting point before refining by hand.</div>
+            <span class="tool-card-tag">Free — weekly quota</span>
+        </a>
+
+        <a href="https://validator.w3.org" target="_blank" rel="noopener" class="tool-card">
+            <div class="tool-card-name">W3C Validator</div>
+            <div class="tool-card-desc">The official HTML validator. Paste any HTML and it returns every structural error. Run everything through this before publishing — pair with Claude to fix results.</div>
+            <span class="tool-card-tag">Free — no account needed</span>
+        </a>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <span class="section-num">06</span>
+    <h2>Courses and platforms for going deeper</h2>
+
+    <p>
+        AI tools handle the immediate question well. A structured course covers
+        the full progression — projects, exercises, a clear path from basics to
+        employable skill. The following are the platforms worth considering for
+        web development and AI fundamentals, at different price and commitment levels.
+    </p>
+
+    <div class="affiliate-mention">
+        <div>
+            <p><strong>The Web Developer Bootcamp — Colt Steele (Udemy)</strong></p>
+            <p style="margin-top:.35rem">Project-based course covering HTML, CSS, and JavaScript from the ground up. The HTML section addresses semantic structure early and in depth. Around 60 hours total, lifetime access, priced at roughly $12–15 during sales. Rated 4.7 by over 300,000 students.</p>
+        </div>
+        <a href="YOUR_UDEMY_AFFILIATE_LINK" target="_blank" rel="noopener sponsored" class="btn-inline">View Course</a>
+    </div>
+
+    <div class="affiliate-mention">
+        <div>
+            <p><strong>HTML, CSS, and Javascript for Web Developers — Johns Hopkins (Coursera)</strong></p>
+            <p style="margin-top:.35rem">University-backed course covering semantic HTML with academic rigor. Can be audited free — full video access without paying, certificate optional. Rated 4.7. Note: moves at an academic pace, which some learners find slower than practical alternatives.</p>
+        </div>
+        <a href="YOUR_COURSERA_AFFILIATE_LINK" target="_blank" rel="noopener sponsored" class="btn-inline">Audit Free</a>
+    </div>
+
+    <div class="affiliate-mention">
+        <div>
+            <p><strong>DataCamp</strong></p>
+            <p style="margin-top:.35rem">Specialized in AI, Data Science, and programming fundamentals. If web development is your entry point into working with AI tools and models, DataCamp covers the data and Python side of that stack in a structured, practical format. Strong for learners who want to combine web skills with AI/ML fundamentals.</p>
+        </div>
+        <a href="YOUR_DATACAMP_AFFILIATE_LINK" target="_blank" rel="noopener sponsored" class="btn-inline">Explore DataCamp</a>
+    </div>
+
+    <div class="affiliate-mention">
+        <div>
+            <p><strong>Brilliant</strong></p>
+            <p style="margin-top:.35rem">Interactive learning platform covering math, logic, programming, and AI fundamentals through problem-solving rather than video lectures. Effective for building the conceptual thinking that makes code make sense — particularly useful for the mathematical foundations behind AI and algorithms.</p>
+        </div>
+        <a href="YOUR_BRILLIANT_AFFILIATE_LINK" target="_blank" rel="noopener sponsored" class="btn-inline">Try Brilliant</a>
+    </div>
+
+    <div class="affiliate-mention">
+        <div>
+            <p><strong>Pluralsight</strong></p>
+            <p style="margin-top:.35rem">Aimed at professional developers rather than beginners. Covers advanced HTML, accessibility standards, and web performance in depth. The first month is offered at 50% off. Best suited for developers who already have a foundation and want to go deeper into standards-based development.</p>
+        </div>
+        <a href="YOUR_PLURALSIGHT_AFFILIATE_LINK" target="_blank" rel="noopener sponsored" class="btn-inline">Start Learning</a>
+    </div>
+
+    <div class="divider"></div>
+
+    <p>
+        The most direct next step: take any existing HTML file, run it through the
+        W3C Validator, and paste the output into Claude with the prompt:
+        <em>"Explain each of these errors and show me the corrected version."</em>
+        That single exercise surfaces more about semantic structure than most
+        introductory reading.
+    </p>
+
+    <div class="article-nav">
+        <a href="blog.html">← All Articles</a>
+        <a href="resources.html">Browse Resources →</a>
+    </div>
+
+</div>
+</article>
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <a href="index.html">AIWebDeveloper</a>
+        <div style="display:flex;gap:1.5rem">
+            <a href="index.html">Home</a>
+            <a href="blog.html">Blog</a>
+            <a href="resources.html">Resources</a>
+            <a href="about.html">About</a>
+        </div>
+        <span>© 2026 AIWebDeveloper</span>
+    </div>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>{
+    const d=document.documentElement;
+    document.getElementById('progress').style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%';
+});
+function copyCode(btn){
+    const pre=btn.closest('.code-block').querySelector('pre');
+    navigator.clipboard.writeText(pre.innerText).then(()=>{btn.textContent='copied';setTimeout(()=>btn.textContent='copy',2000)});
+}
+function copyPrompt(btn){
+    const text=btn.closest('.prompt-card').querySelector('.prompt-text').innerText;
+    navigator.clipboard.writeText(text).then(()=>{btn.textContent='copied';setTimeout(()=>btn.textContent='copy',2000)});
+}
+const canvas=document.getElementById('particleCanvas');
+const ctx=canvas.getContext('2d');
+let W=canvas.width=window.innerWidth,H=canvas.height=window.innerHeight;
+let mx=W/2,my=H/2,over=false;
+window.addEventListener('resize',()=>{W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight});
+window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;over=true});
+window.addEventListener('mouseleave',()=>over=false);
+const pts=Array.from({length:250},()=>{const x=Math.random()*W,y=Math.random()*H;return{x,y,ox:x,oy:y,vx:0,vy:0,r:Math.random()*1+.2,o:Math.random()*.18+.04,bo:Math.random()*.18+.04,c:['#4285f4','#8ab4f8','#6ba3f5'][Math.floor(Math.random()*3)]}});
+(function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{
+        const dx=mx-p.x,dy=my-p.y,d=Math.sqrt(dx*dx+dy*dy);
+        if(over&&d<140){const f=(140-d)/140;d<50?(p.vx-=(dx/d)*.8*f,p.vy-=(dy/d)*.8*f):(p.vx+=(dx/d)*.4*f,p.vy+=(dy/d)*.4*f);p.o=Math.min(p.bo+f*.25,.5)}
+        else{p.vx+=(p.ox-p.x)*.005;p.vy+=(p.oy-p.y)*.005;p.o+=(p.bo-p.o)*.04}
+        p.vx*=.88;p.vy*=.88;
+        p.x=Math.max(0,Math.min(W,p.x+p.vx));p.y=Math.max(0,Math.min(H,p.y+p.vy));
+        ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=p.c;ctx.globalAlpha=p.o;ctx.fill();
+    });
+    ctx.globalAlpha=1;requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

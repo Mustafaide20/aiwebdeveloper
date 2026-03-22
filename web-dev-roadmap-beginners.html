@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Dev Roadmap for Beginners 2026 | AIWebDeveloper</title>
+    <meta name="description" content="A clear, honest web development roadmap for beginners in 2026. What to learn, in what order, with no fluff and no false promises." />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Web Dev Roadmap for Beginners 2026","author":{"@type":"Person","name":"AIWebDeveloper"},"datePublished":"2026-03-21"}</script>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+:root{--bg:#0f0f13;--surface:#16161c;--surface2:#1c1c24;--accent:#4285f4;--text:#e8e8f0;--text-muted:rgba(232,232,240,0.55);--text-faint:rgba(232,232,240,0.3);--border:rgba(255,255,255,0.07);--serif:'Lora',Georgia,serif;--sans:'DM Sans',sans-serif;--mono:'JetBrains Mono',monospace;--w:680px}
+*{margin:0;padding:0;box-sizing:border-box;cursor:auto}
+html{scroll-behavior:smooth;font-size:18px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.7;overflow-x:hidden}
+#progress{position:fixed;top:0;left:0;height:2px;background:var(--accent);z-index:999;width:0%}
+#particleCanvas{position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:0;opacity:.5}
+nav{position:fixed;top:0;width:100%;z-index:50;background:rgba(15,15,19,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:860px;margin:0 auto;padding:0 2rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:var(--sans);font-weight:600;font-size:.95rem;color:var(--text);text-decoration:none}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{color:var(--text-muted);text-decoration:none;font-size:.85rem;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+main{position:relative;z-index:10}
+.article-header{max-width:var(--w);margin:0 auto;padding:7rem 2rem 3rem}
+.article-meta{display:flex;align-items:center;gap:.75rem;margin-bottom:1.75rem}
+.tag{font-family:var(--mono);font-size:.7rem;font-weight:500;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+.dot{color:var(--text-faint);font-size:.6rem}
+.meta-text{font-size:.82rem;color:var(--text-faint)}
+h1{font-family:var(--serif);font-size:clamp(2rem,5vw,2.75rem);font-weight:700;line-height:1.2;color:#fff;letter-spacing:-.02em;margin-bottom:1.25rem}
+.article-intro{font-family:var(--serif);font-size:1.1rem;color:var(--text-muted);line-height:1.8;font-style:italic;border-bottom:1px solid var(--border);padding-bottom:2rem}
+
+.article-body{max-width:var(--w);margin:0 auto;padding:0 2rem 6rem}
+.article-body p{font-family:var(--serif);font-size:1rem;color:var(--text-muted);line-height:1.85;margin-bottom:1.5rem}
+.article-body p strong{color:var(--text)}
+.article-body p em{color:var(--text);font-style:italic}
+.article-body h2{font-family:var(--serif);font-size:1.5rem;font-weight:700;color:#fff;margin:3.5rem 0 1.25rem;letter-spacing:-.02em;line-height:1.3}
+.article-body h3{font-family:var(--sans);font-size:.72rem;font-weight:600;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin:2.5rem 0 .75rem}
+.article-body code{font-family:var(--mono);font-size:.8em;background:var(--surface2);color:#8ab4f8;padding:2px 7px;border-radius:4px}
+.pullquote{border-left:3px solid var(--accent);padding:.25rem 0 .25rem 1.5rem;margin:2.5rem 0}
+.pullquote p{font-family:var(--serif);font-size:1.15rem!important;color:var(--text)!important;font-style:italic;line-height:1.65!important;margin:0!important}
+.callout{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.25rem 1.5rem;margin:2rem 0}
+.callout-label{font-family:var(--mono);font-size:.68rem;color:var(--text-faint);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem;display:block}
+.callout p{font-family:var(--sans)!important;font-size:.9rem!important;margin:0!important;line-height:1.65!important}
+.stage{border-left:2px solid var(--border);padding-left:1.5rem;margin:2rem 0;position:relative}
+.stage::before{content:'';position:absolute;left:-5px;top:4px;width:8px;height:8px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+.stage-label{font-family:var(--mono);font-size:.68rem;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.4rem}
+.stage-title{font-family:var(--sans);font-size:1rem;font-weight:600;color:var(--text);margin-bottom:.5rem}
+.stage-desc{font-family:var(--sans);font-size:.88rem;color:var(--text-muted);line-height:1.65}
+.stage-time{font-family:var(--mono);font-size:.68rem;color:var(--text-faint);margin-top:.4rem;display:block}
+.affiliate-mention{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem 1.5rem;margin:2rem 0;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.affiliate-mention p{font-family:var(--sans)!important;font-size:.88rem!important;color:var(--text-muted)!important;margin:0!important;line-height:1.5!important}
+.affiliate-mention strong{color:var(--text)!important}
+.btn-inline{flex-shrink:0;background:var(--accent);color:#fff;font-family:var(--sans);font-size:.82rem;font-weight:600;padding:.5rem 1.25rem;border-radius:6px;text-decoration:none;transition:opacity .2s;white-space:nowrap}
+.btn-inline:hover{opacity:.85}
+.divider{width:40px;height:1px;background:var(--border);margin:3rem 0}
+.section-num{font-family:var(--mono);font-size:.68rem;color:var(--text-faint);letter-spacing:.1em;display:block;margin-bottom:.4rem}
+.article-nav{display:flex;justify-content:space-between;padding:2rem 0 0;border-top:1px solid var(--border);margin-top:4rem}
+.article-nav a{color:var(--text-faint);font-size:.85rem;text-decoration:none;transition:color .2s}
+.article-nav a:hover{color:var(--text)}
+footer{position:relative;z-index:10;border-top:1px solid var(--border);padding:2.5rem 2rem;background:var(--bg)}
+.footer-inner{max-width:860px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+footer a{color:var(--text-faint);font-size:.82rem;text-decoration:none;transition:color .2s}
+footer a:hover{color:var(--text)}
+footer span{color:var(--text-faint);font-size:.78rem}
+@media(max-width:640px){.article-header,.article-body{padding-left:1.25rem;padding-right:1.25rem}.nav-links{display:none}.affiliate-mention{flex-direction:column;align-items:flex-start}}
+    </style>
+</head>
+<body>
+<div id="progress"></div>
+<canvas id="particleCanvas"></canvas>
+<nav>
+    <div class="nav-inner">
+        <a href="index.html" class="nav-logo">AIWebDeveloper</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="blog.html" class="active">Blog</a>
+            <a href="resources.html">Resources</a>
+            <a href="about.html">About</a>
+        </div>
+    </div>
+</nav>
+<main>
+<article>
+<header class="article-header">
+    <div class="article-meta">
+        <span class="tag">Roadmap</span>
+        <span class="dot">·</span>
+        <span class="meta-text">March 2026</span>
+        <span class="dot">·</span>
+        <span class="meta-text">9 min read</span>
+    </div>
+    <h1>Web Dev Roadmap<br>for Beginners in 2026</h1>
+    <p class="article-intro">
+        Most roadmaps are too long, too vague, or designed to sell you something.
+        This one is a direct sequence — six stages, clear scope at each stage,
+        honest time estimates, and no detours into things you do not need yet.
+    </p>
+    
+</header>
+<div class="article-body">
+
+    <p>Web development in 2026 covers more ground than it did five years ago. AI tools have entered the workflow, frameworks have proliferated, and the distinction between frontend and backend has blurred. For someone starting from zero, deciding what to learn first is genuinely difficult.</p>
+
+    <p>The answer is the same as it has always been: start with fundamentals, build things as early as possible, and resist the impulse to learn tools before you understand what problems they solve.</p>
+
+    <div class="pullquote">
+        <p>"Every hour spent reading about frameworks before writing HTML is an hour that delays the feedback loop that actually builds skill."</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <span class="section-num">01</span>
+    <h2>The roadmap</h2>
+
+    <p>Six stages in order. Each builds directly on the previous one. The time estimates assume consistent daily practice of one to two hours — not full-time study.</p>
+
+    <div style="margin:2.5rem 0">
+
+        <div class="stage">
+            <span class="stage-label">Stage 1</span>
+            <div class="stage-title">HTML — Structure</div>
+            <div class="stage-desc">The foundation of every web page. Semantic elements, document structure, forms, links, and media. Not a visual skill — an architectural one. The goal is to write HTML that communicates its intent to browsers, search engines, and assistive technologies.</div>
+            <span class="stage-time">Estimated time: 2–3 weeks</span>
+        </div>
+
+        <div class="stage">
+            <span class="stage-label">Stage 2</span>
+            <div class="stage-title">CSS — Presentation</div>
+            <div class="stage-desc">How to control layout, typography, color, and spacing. The box model, flexbox, grid, and responsive design. CSS is where most beginners stall — the key is building small, complete layouts rather than reading theory.</div>
+            <span class="stage-time">Estimated time: 4–6 weeks</span>
+        </div>
+
+        <div class="stage">
+            <span class="stage-label">Stage 3</span>
+            <div class="stage-title">JavaScript — Behavior</div>
+            <div class="stage-desc">Variables, functions, DOM manipulation, events, and asynchronous code. JavaScript is the most complex of the three core languages. Do not rush it. A solid understanding of functions and scope before moving to frameworks will save significant time later.</div>
+            <span class="stage-time">Estimated time: 6–10 weeks</span>
+        </div>
+
+        <div class="stage">
+            <span class="stage-label">Stage 4</span>
+            <div class="stage-title">A framework — React or Vue</div>
+            <div class="stage-desc">Component-based UI development. React is the most widely used; Vue has a gentler learning curve. The choice matters less than the underlying concepts — components, state, and data flow. Learn one thoroughly before considering others.</div>
+            <span class="stage-time">Estimated time: 6–8 weeks</span>
+        </div>
+
+        <div class="stage">
+            <span class="stage-label">Stage 5</span>
+            <div class="stage-title">Version control and deployment</div>
+            <div class="stage-desc">Git fundamentals and deploying projects to a live URL. This is not optional — it is how work becomes visible and how collaboration happens. Vercel and Netlify make deployment straightforward for frontend projects.</div>
+            <span class="stage-time">Estimated time: 1–2 weeks</span>
+        </div>
+
+        <div class="stage">
+            <span class="stage-label">Stage 6</span>
+            <div class="stage-title">AI integration</div>
+            <div class="stage-desc">Using AI APIs in web applications. Calling language models, handling streaming responses, building simple AI-powered features. This stage assumes stages one through five are solid — AI tools accelerate development, but they do not replace the foundation.</div>
+            <span class="stage-time">Estimated time: 3–4 weeks</span>
+        </div>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <span class="section-num">02</span>
+    <h2>What to avoid</h2>
+
+    <p><strong>Skipping HTML and CSS.</strong> The temptation to jump directly to JavaScript or React is understandable. Both feel more "real." But weak HTML and CSS foundations produce bugs that are difficult to diagnose and impossible to reason about without the underlying knowledge.</p>
+
+    <p><strong>Tutorial dependency.</strong> Following a tutorial to completion and then rebuilding the same project without the tutorial open is the difference between watching and learning. The rebuild is where the knowledge transfers.</p>
+
+    <p><strong>Collecting tools.</strong> VS Code, a browser, and a terminal are sufficient for stages one through five. Adding more tooling before the fundamentals are solid creates noise, not capability.</p>
+
+    <div class="callout">
+        <span class="callout-label">On AI tools during learning</span>
+        <p>Using Claude or ChatGPT to explain errors, review code, and suggest approaches is genuinely useful from day one. Using it to generate code you then copy without reading is counterproductive. The distinction matters: AI as a tutor accelerates learning; AI as a shortcut delays it.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <span class="section-num">03</span>
+    <h2>Courses for structured learning</h2>
+
+    <p>The roadmap above is a structure. Courses provide the exercises, projects, and pacing that make each stage concrete. Two options at different price and depth levels:</p>
+
+    <div class="affiliate-mention">
+        <div>
+            <p><strong>The Web Developer Bootcamp — Colt Steele (Udemy)</strong></p>
+            <p style="margin-top:.35rem">Covers stages one through four of this roadmap in a single, project-based course. HTML, CSS, JavaScript, and a Node.js introduction. Around 60 hours total, lifetime access, priced at $12–15 during sales. Rated 4.7 by over 300,000 students. The most practical option for beginners who want to build things quickly.</p>
+        </div>
+        <a href="YOUR_UDEMY_AFFILIATE_LINK" target="_blank" rel="noopener sponsored" class="btn-inline">View Course</a>
+    </div>
+
+    <div class="affiliate-mention">
+        <div>
+            <p><strong>Pluralsight — Web Development Paths</strong></p>
+            <p style="margin-top:.35rem">Pluralsight's structured learning paths cover HTML, CSS, JavaScript, and React in depth with skill assessments at each stage. Better suited to developers who already have some exposure and want to fill specific gaps systematically. The first month is offered at 50% off. Subscription-based — more valuable if you plan to use it across multiple topics over several months.</p>
+        </div>
+        <a href="YOUR_PLURALSIGHT_AFFILIATE_LINK" target="_blank" rel="noopener sponsored" class="btn-inline">Start Learning</a>
+    </div>
+
+    <div class="divider"></div>
+
+    <p>The most reliable indicator of progress is not hours spent — it is projects shipped. A portfolio of five small, complete, deployed projects demonstrates more than any certification. Build something at the end of each stage, put it online, and move to the next.</p>
+
+    <div class="article-nav">
+        <a href="blog.html">← All Articles</a>
+        <a href="resources.html">Browse Resources →</a>
+    </div>
+</div>
+</article>
+</main>
+<footer>
+    <div class="footer-inner">
+        <a href="index.html">AIWebDeveloper</a>
+        <div style="display:flex;gap:1.5rem">
+            <a href="index.html">Home</a>
+            <a href="blog.html">Blog</a>
+            <a href="resources.html">Resources</a>
+            <a href="about.html">About</a>
+        </div>
+        <span>© 2026 AIWebDeveloper</span>
+    </div>
+</footer>
+<script>
+window.addEventListener('scroll',()=>{const d=document.documentElement;document.getElementById('progress').style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%'});
+const canvas=document.getElementById('particleCanvas'),ctx=canvas.getContext('2d');
+let W=canvas.width=window.innerWidth,H=canvas.height=window.innerHeight,mx=W/2,my=H/2,over=false;
+window.addEventListener('resize',()=>{W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight});
+window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;over=true});
+window.addEventListener('mouseleave',()=>over=false);
+const pts=Array.from({length:250},()=>{const x=Math.random()*W,y=Math.random()*H;return{x,y,ox:x,oy:y,vx:0,vy:0,r:Math.random()*1+.2,o:Math.random()*.18+.04,bo:Math.random()*.18+.04,c:['#4285f4','#8ab4f8','#6ba3f5'][Math.floor(Math.random()*3)]}});
+(function draw(){ctx.clearRect(0,0,W,H);pts.forEach(p=>{const dx=mx-p.x,dy=my-p.y,d=Math.sqrt(dx*dx+dy*dy);if(over&&d<140){const f=(140-d)/140;d<50?(p.vx-=(dx/d)*.8*f,p.vy-=(dy/d)*.8*f):(p.vx+=(dx/d)*.4*f,p.vy+=(dy/d)*.4*f);p.o=Math.min(p.bo+f*.25,.5)}else{p.vx+=(p.ox-p.x)*.005;p.vy+=(p.oy-p.y)*.005;p.o+=(p.bo-p.o)*.04}p.vx*=.88;p.vy*=.88;p.x=Math.max(0,Math.min(W,p.x+p.vx));p.y=Math.max(0,Math.min(H,p.y+p.vy));ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=p.c;ctx.globalAlpha=p.o;ctx.fill()});ctx.globalAlpha=1;requestAnimationFrame(draw)})();
+</script>
+</body>
+</html>
